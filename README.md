@@ -1,6 +1,6 @@
 # 港区温漂基准器的预约移交与测点复用
 
-合成漂移单位。经过给定 transport 时间后才可 accept。uncertainty 随 dwell 每 tick 加。sample 不是必然有效校准，必须同一窗口及许可方向。 R 的 dwell 是自首次接收起的累计暴露时间，本例运输也计入。Q 本地以自身稳定窗口及其固定误差解释。
+合成漂移单位。经过给定 transport 时间后才可 accept。uncertainty 依据实际温度档和持续时间累计。sample 不是必然有效校准，必须同一窗口及许可方向。 profiles 为具体温度档的每 tick 漂移上界，exposure 未列的时段不可假定阴凉。运输也计入暴露。Q 本地以自身稳定窗口及其固定误差解释。
 
 资料目录 inputs 包含 case.json。资料入口只检查文件和 JSON 外层格式。
 

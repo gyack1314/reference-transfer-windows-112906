@@ -7,6 +7,26 @@
     "maxStableSpan": [
       0,
       8
+    ],
+    "profiles": {
+      "shade": 0,
+      "sun": 1
+    },
+    "exposure": [
+      {
+        "span": [
+          0,
+          1
+        ],
+        "profile": "shade"
+      },
+      {
+        "span": [
+          1,
+          8
+        ],
+        "profile": "sun"
+      }
     ]
   },
   "stations": {
@@ -100,6 +120,15 @@
       "ref": "R",
       "boot": 2,
       "tick": 6
-    }
+    },
+    "shaded": [
+      {
+        "span": [
+          0,
+          8
+        ],
+        "profile": "shade"
+      }
+    ]
   }
 }
