@@ -1,0 +1,105 @@
+{
+  "reference": {
+    "id": "R",
+    "boot": 3,
+    "baseError": 1,
+    "ratePerTick": 1,
+    "maxStableSpan": [
+      0,
+      8
+    ]
+  },
+  "stations": {
+    "A": {
+      "errorMax": 3,
+      "window": [
+        0,
+        4
+      ],
+      "stable": [
+        0,
+        3
+      ]
+    },
+    "B": {
+      "errorMax": 2,
+      "window": [
+        3,
+        8
+      ],
+      "fallback": "Q",
+      "stable": [
+        5,
+        8
+      ]
+    }
+  },
+  "fallbacks": {
+    "Q": {
+      "boot": 1,
+      "baseError": 2,
+      "valid": [
+        5,
+        8
+      ]
+    }
+  },
+  "transferTicks": 2,
+  "events": [
+    [
+      "accept",
+      "R",
+      "A",
+      0
+    ],
+    [
+      "sample",
+      "A",
+      "R",
+      1
+    ],
+    [
+      "request",
+      "B",
+      "R",
+      3
+    ],
+    [
+      "release",
+      "R",
+      "A",
+      3
+    ],
+    [
+      "accept",
+      "R",
+      "B",
+      5
+    ],
+    [
+      "sample",
+      "B",
+      "R",
+      6
+    ],
+    [
+      "sample",
+      "B",
+      "Q",
+      6
+    ],
+    [
+      "lookup",
+      "A"
+    ]
+  ],
+  "control": {
+    "lateTransport": 4,
+    "foreignReading": {
+      "station": "B",
+      "ref": "R",
+      "boot": 2,
+      "tick": 6
+    }
+  }
+}
