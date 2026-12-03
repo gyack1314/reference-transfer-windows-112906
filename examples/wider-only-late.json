@@ -1,0 +1,73 @@
+{
+  "title": "迟到导致只剩较宽规格可出证的合成情景",
+  "description": "准时链路上 N 站窄规格在 t=6 恰好可行；运输迟到 4 tick 使 R3 到 t=7 才落地，漂移上界 7 只够宽站 W（公差 8），不够窄站 N（公差 6）。N 可改用本地 QN 或重新安排。",
+  "transferTicks": 2,
+  "references": [
+    {
+      "id": "R3",
+      "generation": 2,
+      "baseError": 0,
+      "ratePerTick": 1,
+      "maxStableSpan": [0, 10],
+      "profiles": { "shade": 0, "sun": 1 },
+      "exposure": [
+        { "span": [0, 10], "profile": "sun" }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "W",
+      "name": "宽规格卸货站",
+      "errorMax": 8,
+      "window": [0, 5],
+      "stable": [0, 3],
+      "initialRef": "R3"
+    },
+    {
+      "id": "N",
+      "name": "窄公差卸货站",
+      "errorMax": 6,
+      "window": [3, 9],
+      "stable": [4, 8],
+      "fallback": "QN"
+    }
+  ],
+  "fallbacks": [
+    {
+      "id": "QN",
+      "generation": 1,
+      "baseError": 5,
+      "valid": [4, 8],
+      "home": "N"
+    }
+  ],
+  "events": [
+    ["accept", "R3", "W", 0],
+    ["sample", "W", "R3", 1],
+    ["request", "N", "R3", 3],
+    ["release", "R3", "W", 3],
+    ["accept", "R3", "N", 5],
+    ["sample", "N", "R3", 6],
+    ["sample", "N", "QN", 6],
+    ["lookup", "W"]
+  ],
+  "control": {
+    "lateTransport": {
+      "transportTicks": 4,
+      "station": "N",
+      "ref": "R3",
+      "releaseTick": 3,
+      "plannedTick": 6
+    },
+    "foreignReading": {
+      "station": "N",
+      "ref": "R3",
+      "boot": 1,
+      "tick": 6
+    },
+    "shaded": [
+      { "span": [0, 10], "profile": "shade" }
+    ]
+  }
+}

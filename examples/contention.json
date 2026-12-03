@@ -1,0 +1,77 @@
+{
+  "title": "新合成两站争用同一参考器：预约、运输与改期因果",
+  "description": "两个新卸货站 P1/P2 共用带内部履历的参考器 R2；P1 宽规格先占用，P2 窄规格申请的计划时刻被运输链推后。",
+  "transferTicks": 3,
+  "references": [
+    {
+      "id": "R2",
+      "kind": "recorded",
+      "generation": 7,
+      "baseError": 1,
+      "ratePerTick": 1,
+      "maxStableSpan": [0, 12],
+      "profiles": { "shade": 0, "sun": 1 },
+      "exposure": [
+        { "span": [0, 12], "profile": "sun", "note": "全程日照，每 tick 漂移上界 1" }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "P1",
+      "name": "一号合成卸货站（宽规格）",
+      "errorMax": 5,
+      "window": [0, 6],
+      "stable": [0, 4],
+      "initialRef": "R2"
+    },
+    {
+      "id": "P2",
+      "name": "二号合成卸货站（窄公差）",
+      "errorMax": 2,
+      "window": [4, 12],
+      "stable": [6, 8],
+      "fallback": "Q2"
+    }
+  ],
+  "fallbacks": [
+    {
+      "id": "Q2",
+      "kind": "fixed",
+      "generation": 1,
+      "baseError": 2,
+      "valid": [0, 12],
+      "home": "P2",
+      "note": "P2 本地已有固定误差参考，U=2 恰好满足 P2 公差 2"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "APP-P1-01",
+      "port": "P1",
+      "ref": "R2",
+      "requestedTick": 2,
+      "workTick": 4,
+      "note": "P1 在其稳定期末端 t=4 完成宽规格核验（U=1+4=5 ≤ 5），随后释放"
+    },
+    {
+      "id": "APP-P2-01",
+      "port": "P2",
+      "ref": "R2",
+      "requestedTick": 5,
+      "workTick": 6,
+      "note": "P2 计划 t=6 窄规格核验；R2 要从 P1 运输 3 tick，最早 t=7 落地，且 U(7)=8>2"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP-P1-01",
+      "port": "P1",
+      "ref": "R2",
+      "tick": 4,
+      "generation": 7,
+      "independent": true,
+      "note": "独立检查点：代次一致，佐证 P1 段记录"
+    }
+  ]
+}

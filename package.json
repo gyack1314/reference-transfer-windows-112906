@@ -3,10 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "main": "./src/index.mjs",
+  "bin": {
+    "caltransfer": "./bin/caltransfer.mjs"
+  },
   "engines": {
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "verify": "node verify.mjs",
+    "inspect": "node inspect-inputs.mjs",
+    "start": "node src/cli.mjs evaluate --human",
+    "report": "node src/cli.mjs evaluate",
+    "explain": "node src/cli.mjs explain --human",
+    "demo": "node src/cli.mjs evaluate inputs/case.json --human"
   }
 }
